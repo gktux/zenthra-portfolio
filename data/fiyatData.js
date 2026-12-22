@@ -8,15 +8,15 @@ export const fiyatSayfalari = {
   'depo-programi-fiyatlari': {
     ad: 'Depo programı fiyatları',
     depo: true,
-    title: 'Depo Programı Fiyatları 2026 | Depo Live Paketleri — Zenthra',
+    title: 'Depo Yönetim Sistemi Fiyatları 2026 | {0}’den Başlar',
     metaDescription:
-      'Depo Live depo ve stok takip programı fiyatları: aylık 1.490 TL’den başlayan paketler, kullanıcı ve depo sayısına göre seçenekler, 14 gün ücretsiz deneme. Kurulum ücreti yok.',
+      'Depo yönetim sistemi fiyatları {0}’den başlar. Kullanıcı, depo ve ürün sayısına göre 4 paketin fiyat tablosu. Kurulum ücreti yok, 14 gün ücretsiz deneyin.',
     keywords:
       'depo programı fiyatları, stok takip programı fiyatları, depo yönetim sistemi fiyat, wms fiyatları, barkodlu stok programı fiyat, depo takip programı ücretli, depo live fiyat',
     badge: 'Fiyatlar · Depo Live',
-    h1: 'Depo Programı Fiyatları',
+    h1: 'Depo Yönetim Sistemi ve Depo Programı Fiyatları',
     lead:
-      'Depo Live aylık abonelikle çalışır; kurulum ücreti ve donanım zorunluluğu yoktur. Tüm paketlerde 14 gün ücretsiz deneme vardır, kart bilgisi istenmez.',
+      'Depo Live depo yönetim sistemi {0} fiyatla başlar; en üst paket {3}. Kurulum ücreti ve donanım zorunluluğu yoktur, deneme ücretsizdir ve kart bilgisi istenmez.',
     serviceType: 'Depo ve stok takip yazılımı aboneliği',
     priceTable: {
       baslik: 'Depo Live paketleri (aylık, KDV hariç)',
@@ -36,6 +36,20 @@ export const fiyatSayfalari = {
     ],
     sections: [
       {
+        h2: 'Depo yönetim sistemi kurmanın maliyeti ne kadardır?',
+        p: [
+          'Depo Live’da başlangıç maliyeti {0} abonelik ücretidir (KDV hariç). Sunucu, lisans ve standart kurulum için ayrıca ödeme yapılmaz; barkod okutmak için mevcut Android telefonlar kullanılabilir.',
+          'Barkod yazıcı, etiket, endüstriyel el terminali veya yerinde kurulum isteyen işletmelerde bu kalemler ayrıca eklenir. Bunların hiçbiri programı kullanmaya başlamak için zorunlu değildir.',
+        ],
+      },
+      {
+        h2: 'Hangi paket hangi işletmeye uygun?',
+        p: [
+          '3 kişiye kadar ekipler Başlangıç paketiyle ({0}) çalışabilir. 4-7 kullanıcılı ve pazaryerine satış yapan ekiplere Büyüme ({1}), 8-20 kullanıcılı toptancı ve dağıtım depolarına Profesyonel ({2}) uygundur. 20 kullanıcının üstünde Kurumsal paket ({3}) gerekir.',
+          'Birden fazla şubesi olan işletmeler tüm depoların stokunu tek ekranda görür. Başlangıç paketi 4, Büyüme paketi 8 depoyu kapsar.',
+        ],
+      },
+      {
         h2: 'Depo programı fiyatını ne belirler?',
         p: [
           'Bulut depo programlarında fiyatı belirleyen üç ana etken vardır: aynı anda çalışacak kullanıcı sayısı, yönetilen depo sayısı ve ürün kartı adedi. Lisans satın alınan masaüstü programlardan farklı olarak sunucu, yedekleme ve güncelleme maliyeti aboneliğe dahildir.',
@@ -50,6 +64,8 @@ export const fiyatSayfalari = {
       },
     ],
     faq: [
+      { q: 'Birden fazla şubem var, stokları tek ekranda görmek için hangi paket gerekir?', a: 'En fazla 4 depo veya şube için Başlangıç paketi ({0}), 8 depoya kadar Büyüme paketi ({1}) yeterlidir. Profesyonel ve Kurumsal paketlerde depo sayısı sınırsızdır.' },
+      { q: '10 kişilik bir toptan firması hangi paketi seçmeli?', a: 'On kişinin tamamı programı kullanacaksa 20 kullanıcıya kadar olan Profesyonel paket ({2}) uygundur. Yalnızca 7 kişi veya daha azı giriş yapacaksa Büyüme paketi ({1}) yeterlidir.' },
       { q: 'Depo programı fiyatlarına KDV dahil mi?', a: 'Tablodaki fiyatlar KDV hariçtir. Fatura Zenthra Bilişim adına kesilir.' },
       { q: 'Kurulum veya eğitim için ayrıca ücret var mı?', a: 'Standart kurulum ve uzaktan eğitim ücretsizdir. Yerinde kurulum, raf etiketleme ve veri göçü gibi ek hizmetler ayrıca fiyatlandırılır; Kurumsal pakette dahildir.' },
       { q: 'Aboneliği istediğim zaman iptal edebilir miyim?', a: 'Evet. Aylık abonelik dönem sonunda iptal edilir; verilerinizi Excel olarak dışa aktarabilirsiniz.' },

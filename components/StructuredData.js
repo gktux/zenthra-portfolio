@@ -238,3 +238,33 @@ export function ArticleSchema({ headline, description, url, image, datePublished
     />
   );
 }
+
+/** Paket fiyatlari: fiyat tablosundaki satirlarla ayni kaynaktan. */
+export function DepoFiyatSchema({ satirlar }) {
+  const teklifler = satirlar.map((s) => ({
+    '@type': 'Offer',
+    name: `Depo Live ${s.paket}`,
+    description: s.kapsam,
+    price: Number(s.fiyat.replace(/[^\d]/g, '')),
+    priceCurrency: 'TRY',
+    url: 'https://www.zenthrabilisim.com/fiyatlar/depo-programi-fiyatlari',
+  }));
+  const fiyatlar = teklifler.map((t) => t.price);
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Zenthra Depo Live',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web, Android',
+    url: 'https://www.zenthrabilisim.com/projects/depo-live',
+    offers: {
+      '@type': 'AggregateOffer',
+      priceCurrency: 'TRY',
+      lowPrice: Math.min(...fiyatlar),
+      highPrice: Math.max(...fiyatlar),
+      offerCount: teklifler.length,
+      offers: teklifler,
+    },
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
+}
