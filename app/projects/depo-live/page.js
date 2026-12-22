@@ -11,6 +11,7 @@ import { rehberListesi } from '@/data/rehberData';
 import KvkkCheckboxes from '@/components/KvkkCheckboxes';
 import DepoIlLinkleri from '@/components/DepoIlLinkleri';
 import DepoLiveCozumLinkleri from '@/components/DepoLiveCozumLinkleri';
+import { DEPO_BASLANGIC_FIYATI } from '@/lib/depoPlanlari';
 import { DENEME_URL, DEPO_WHATSAPP, sendLead, trackDepoLiveDemoConversion } from '@/lib/ads';
 
 export default function DepoLiveProjectPage() {
@@ -202,6 +203,12 @@ export default function DepoLiveProjectPage() {
                     <ArrowRight size={18} />
                   </button>
                 </div>
+                {isTr && (
+                  <p style={{ margin: 0, fontSize: '1.05rem', color: '#1d1d1f', fontFamily: 'var(--font-body)' }}>
+                    <strong>Aylık {DEPO_BASLANGIC_FIYATI}</strong> + KDV’den başlar, kurulum ücreti yoktur.{' '}
+                    <a href="/fiyatlar/depo-programi-fiyatlari" style={{ textDecoration: 'underline' }}>Paketleri görün</a>
+                  </p>
+                )}
               </div>
 
               {/* Metrik Grid */}
