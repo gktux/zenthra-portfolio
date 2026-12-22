@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import Script from 'next/script';
-import { CONSENT_READ_JS, META_PIXEL_ZENTHRA, META_PIXEL_DEPO_LIVE, metaPixelForPath } from '@/lib/ads';
+import { CONSENT_READ_JS, DEPO_SAYFASI, META_PIXEL_ZENTHRA, META_PIXEL_DEPO_LIVE, metaPixelForPath } from '@/lib/ads';
 
 // Iki pixel ayni fbq yuklemesine init edilir; olaylar trackSingle ile
 // sayfanin ait oldugu pixel'e gider (depo-live sayfalari -> Depo Live).
@@ -33,7 +33,7 @@ ${CONSENT_READ_JS}
 fbq('consent', zOnay.reklam ? 'grant' : 'revoke');
 fbq('init', '${META_PIXEL_ZENTHRA}');
 fbq('init', '${META_PIXEL_DEPO_LIVE}');
-fbq('trackSingle', location.pathname.indexOf('depo-live') !== -1 ? '${META_PIXEL_DEPO_LIVE}' : '${META_PIXEL_ZENTHRA}', 'PageView');`}
+fbq('trackSingle', ${DEPO_SAYFASI}.test(location.pathname) ? '${META_PIXEL_DEPO_LIVE}' : '${META_PIXEL_ZENTHRA}', 'PageView');`}
       </Script>
     </>
   );

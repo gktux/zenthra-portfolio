@@ -107,7 +107,7 @@ export const zenthraDepoLiveData = {
       },
       {
         soru: "Depo Live başka yazılımlarla entegre çalışıyor mu?",
-        cevap: "Şu anda hazır entegrasyonumuz QNB ile bulunmaktadır. Farklı bir sistemle entegrasyon ihtiyacınız varsa ekibimizle görüşerek değerlendirebiliriz."
+        cevap: "e-Belge tarafında QNB, pazaryeri tarafında Trendyol ve Hepsiburada entegrasyonu hazırdır. Farklı bir sistemle entegrasyon ihtiyacınız varsa ekibimizle görüşerek değerlendirebiliriz."
       },
       {
         soru: "Birden fazla depomuz veya şubemiz varsa hepsini tek panelden yönetebilir miyiz?",
@@ -119,7 +119,7 @@ export const zenthraDepoLiveData = {
       },
       {
         soru: "Depo Live kurulum süreci ne kadar zaman alır?",
-        cevap: "Deponuzun büyüklüğüne ve ürün sayısına bağlı olarak kurulum, test ve personel eğitimleri genellikle 1 ila 2 hafta içinde tamamlanmaktadır."
+        cevap: "Bulut sürümde yazılım kurulumu yoktur; kayıt olduğunuz anda hesabınız ve kurulum sihirbazı açılır. Depo, raf ve ürün tanımları deponun büyüklüğüne göre birkaç saat ile birkaç gün sürer."
       }
     ],
     ctaMetinleri: {

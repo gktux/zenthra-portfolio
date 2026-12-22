@@ -1,12 +1,13 @@
 // Fiyat sayfalari (/fiyatlar/[slug]). "fiyat" iceren aramalar satin almaya en yakin aramalardir.
 // fiyat: null olan satirlar tabloda "Teklif ile" gorunur.
-// Depo Live fiyatlari app.zenthrabilisim.com.tr panelindeki plan fiyatlariyla AYNI olmali.
+// Depo Live tablosu yalniz YEDEK: sayfa fiyatlari panelden okur (lib/depoPlanlari.js).
 
 const BASE = 'https://www.zenthrabilisim.com';
 
 export const fiyatSayfalari = {
   'depo-programi-fiyatlari': {
     ad: 'Depo programı fiyatları',
+    depo: true,
     title: 'Depo Programı Fiyatları 2026 | Depo Live Paketleri — Zenthra',
     metaDescription:
       'Depo Live depo ve stok takip programı fiyatları: aylık 1.490 TL’den başlayan paketler, kullanıcı ve depo sayısına göre seçenekler, 14 gün ücretsiz deneme. Kurulum ücreti yok.',
@@ -19,12 +20,12 @@ export const fiyatSayfalari = {
     serviceType: 'Depo ve stok takip yazılımı aboneliği',
     priceTable: {
       baslik: 'Depo Live paketleri (aylık, KDV hariç)',
-      not: 'Yıllık ödemede yaklaşık 2 ay ücretsiz. Güncel fiyatlar ve deneme için app.zenthrabilisim.com.tr adresini ziyaret edin.',
+      not: 'Yıllık ödemede yaklaşık 2 ay ücretsiz. Tüm paketler ücretsiz denemeyle başlar, kart bilgisi istenmez.',
       satirlar: [
-        { paket: 'Başlangıç', kimin: 'Tek depolu küçük işletme', kapsam: '3 kullanıcı, 1 depo, 2.000 ürün, mobil el terminali', fiyat: '1.490 TL / ay' },
-        { paket: 'Büyüme', kimin: 'E-ticaret ve çok depolu ekipler', kapsam: '7 kullanıcı, 3 depo, 15.000 ürün', fiyat: '3.990 TL / ay' },
-        { paket: 'Profesyonel', kimin: 'Yüksek hacimli sevkiyat', kapsam: '20 kullanıcı, 10 depo, 100.000 ürün, denetim kaydı, aynı gün destek', fiyat: '8.990 TL / ay' },
-        { paket: 'Kurumsal', kimin: 'Çok tesisli kurumlar', kapsam: 'Sınırsız kullanıcı, depo ve ürün, özel entegrasyon, atanmış temsilci', fiyat: '18.990 TL / ay' },
+        { paket: 'Başlangıç', kimin: 'Tek depoda çalışan küçük işletmeler', kapsam: '3 kullanıcı, 4 depo, 2.000 ürün kartı, el terminali (mobil) erişimi', fiyat: '1.490 TL / ay' },
+        { paket: 'Büyüme', kimin: 'E-ticaret ve çok depolu ekipler', kapsam: '7 kullanıcı, 8 depo, 15.000 ürün kartı', fiyat: '2.900 TL / ay' },
+        { paket: 'Profesyonel', kimin: 'Yüksek hacimli sevkiyat', kapsam: '20 kullanıcı, sınırsız depo, 100.000 ürün kartı', fiyat: '7.990 TL / ay' },
+        { paket: 'Kurumsal', kimin: 'Çok tesisli kurumlar', kapsam: 'Sınırsız kullanıcı, depo ve ürün, özel entegrasyon, atanmış temsilci', fiyat: '16.990 TL / ay' },
       ],
     },
     features: [
@@ -38,7 +39,7 @@ export const fiyatSayfalari = {
         h2: 'Depo programı fiyatını ne belirler?',
         p: [
           'Bulut depo programlarında fiyatı belirleyen üç ana etken vardır: aynı anda çalışacak kullanıcı sayısı, yönetilen depo sayısı ve ürün kartı adedi. Lisans satın alınan masaüstü programlardan farklı olarak sunucu, yedekleme ve güncelleme maliyeti aboneliğe dahildir.',
-          'Tek depolu, birkaç bin ürünle çalışan bir işletme için Başlangıç paketi yeterlidir. Pazaryeri siparişleri ve birden fazla depo devreye girdiğinde Büyüme paketi daha ekonomik hale gelir.',
+          'Birkaç bin ürünle çalışan küçük bir ekip için Başlangıç paketi yeterlidir. Kullanıcı ve ürün sayısı arttığında, pazaryeri siparişleri devreye girdiğinde Büyüme paketi daha ekonomik hale gelir.',
         ],
       },
       {
@@ -56,6 +57,8 @@ export const fiyatSayfalari = {
     ],
     related: [
       { href: '/projects/depo-live', label: 'Depo Live tanıtım' },
+      { href: '/stok-takip-programi', label: 'Stok takip programı' },
+      { href: '/depo-yonetim-sistemi', label: 'Depo yönetim sistemi (WMS)' },
       { href: '/sektorler/gida-toptan-dagitim', label: 'Gıda toptancısı depo programı' },
       { href: '/sektorler/lojistik-depo', label: '3PL depo yönetim sistemi' },
       { href: '/rehber/depo-yonetim-programi', label: 'Depo yönetim programı rehberi' },

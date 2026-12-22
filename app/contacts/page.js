@@ -6,11 +6,13 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useState } from 'react';
 import { CheckCircle, Mail, Phone, MapPin } from 'lucide-react';
 import KvkkCheckboxes from '@/components/KvkkCheckboxes';
-import { addAttribution, trackGenelIletisimConversion } from '@/lib/ads';
+import { sendLead, trackGenelIletisimConversion } from '@/lib/ads';
 
 export default function ContactsPage() {
   const { t } = useLanguage();
   const [submitted, setSubmitted] = useState(false);
+  const [hata, setHata] = useState(false);
+  const [gonderiliyor, setGonderiliyor] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
   const [kvkkAccepted, setKvkkAccepted] = useState(false);
@@ -21,40 +23,23 @@ export default function ContactsPage() {
     e.preventDefault();
     if (!formData.name || !formData.email || !kvkkAccepted) return;
 
-    const postData = new URLSearchParams();
-    postData.append('fullName', formData.name.trim());
-    postData.append('businessType', 'İletişim Formu');
-    postData.append('phone', '');
-    postData.append('email', formData.email.trim());
-    postData.append('product', 'Genel İletişim Formu / Mesaj: ' + (formData.message ? formData.message.trim() : ''));
-    postData.append('kvkkConsent', kvkkAccepted ? 'Evet (Kabul Edildi)' : 'Hayır');
-    postData.append('commercialConsent', commercialConsent ? 'Evet (İzin Verildi)' : 'Hayır');
-    postData.append('marketingConsent', marketingConsent ? 'Evet (İzin Verildi)' : 'Hayır');
-    postData.append('timestamp', new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }));
+    if (gonderiliyor) return;
+    setGonderiliyor(true);
+    setHata(false);
 
-    addAttribution(postData);
-
-    try {
-      await fetch("https://script.google.com/macros/s/AKfycbxww9AQplejwu3YxZn6U62cBjPJ8FAkFQaNwR4g2Zg8CuCrZPqlLz1hth71A0QLjzQrNQ/exec", {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: postData.toString()
-      });
-    } catch (err) {
-      console.error('İletişim gönderim hatası:', err);
-    }
-
-    // Google Ads Dönüşümü: Zenthra - Genel İletişim Formu
-    trackGenelIletisimConversion();
-
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: '', email: '', message: '' });
-      setKvkkAccepted(false);
-      setCommercialConsent(false);
-      setMarketingConsent(false);
-    }, 4000);
+    const ok = await sendLead({
+      form: 'iletisim',
+      fullName: formData.name,
+      email: formData.email,
+      message: formData.message,
+      kvkk: kvkkAccepted,
+      commercial: commercialConsent,
+      marketing: marketingConsent,
+    });
+    if (ok) trackGenelIletisimConversion();
+    setSubmitted(ok);
+    setHata(!ok);
+    setGonderiliyor(false);
   };
 
   return (
@@ -234,7 +219,12 @@ export default function ContactsPage() {
 
                   {/* Cuberto CTA Submit Button */}
                   <div style={{ marginTop: '12px' }}>
-                    <button type="submit" className="cb-btn_cta" style={{ padding: '18px 48px', fontSize: '1.05rem' }}>
+                    {hata && (
+                      <p role="alert" style={{ color: '#b42318', marginBottom: '16px' }}>
+                        Mesajınız gönderilemedi. Tekrar deneyin ya da 0531 580 07 53 numarasını arayın.
+                      </p>
+                    )}
+                    <button type="submit" disabled={gonderiliyor} className="cb-btn_cta" style={{ padding: '18px 48px', fontSize: '1.05rem' }}>
                       <span className="cb-btn_cta-title">
                         <span data-text={t.contacts.submitBtn}>{t.contacts.submitBtn}</span>
                       </span>

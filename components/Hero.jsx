@@ -103,7 +103,7 @@ export default function Hero() {
               <ArrowUpRight size={20} />
             </a>
             <a
-              href="https://app.zenthrabilisim.com.tr/depo-yonetim-sistemi"
+              href="/projects/depo-live"
               style={{
                 padding: '16px 32px',
                 fontSize: '1rem',
@@ -116,7 +116,7 @@ export default function Hero() {
                 borderBottom: '1px solid #1d1d1f'
               }}
             >
-              Depo Live uygulamasını açın <ArrowUpRight size={18} />
+              Depo Live depo programını inceleyin <ArrowUpRight size={18} />
             </a>
           </div>
         </div>

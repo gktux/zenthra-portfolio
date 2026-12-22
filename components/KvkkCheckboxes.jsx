@@ -13,7 +13,7 @@ Veri Sorumlusu:
 Zenthra Bilişim
 
 Kişisel Verilerin İşlenme Amacı:
-Formda paylaştığınız ad-soyad, e-posta adresi, telefon numarası ve firma adı bilgileriniz; talep ettiğiniz ürün/hizmet hakkında sizinle iletişime geçilmesi, tekliflerimizin sunulması, satış ve pazarlama faaliyetlerinin yürütülmesi amacıyla işlenmektedir.
+Formda paylaştığınız ad-soyad, e-posta adresi, telefon numarası ve firma adı bilgileriniz ile IP adresinizden tahmin edilen il ve geldiğiniz reklam bilgisi; talep ettiğiniz ürün/hizmet hakkında sizinle iletişime geçilmesi, tekliflerimizin sunulması, satış ve pazarlama faaliyetlerinin yürütülmesi amacıyla işlenmektedir.
 
 Kişisel Verilerin Aktarılması:
 Toplanan kişisel verileriniz, yukarıda belirtilen amaçlar doğrultusunda iş ortaklarımıza, hizmet aldığımız üçüncü kişilere ve yasal yükümlülüklerimiz çerçevesinde yetkili kurum ve kuruluşlara aktarılabilecektir.

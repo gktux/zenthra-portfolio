@@ -5,6 +5,8 @@ import FaqAccordion from '@/components/FaqAccordion';
 import { ArrowUpRight, Check, Mail } from 'lucide-react';
 import PdksMailCta, { pdksMailHref } from '@/components/PdksMailCta';
 import { pdksSehirListesi } from '@/data/pdksSehirler';
+import DepoDemoForm from '@/components/DepoDemoForm';
+import { DENEME_URL } from '@/lib/ads';
 import { webTasarimBolgeListesi } from '@/data/webTasarimSehirler';
 
 export default function ServicePage({ service }) {
@@ -67,8 +69,8 @@ export default function ServicePage({ service }) {
             </p>
 
             <div style={{ marginTop: '36px', display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
-              <a className="cb-btn cb-btn_cta -md -fill" href="/contacts">
-                <span className="cb-btn_cta-title">Teklif Alın</span>
+              <a className="cb-btn cb-btn_cta -md -fill" href={service.depo ? DENEME_URL : '/contacts'}>
+                <span className="cb-btn_cta-title">{service.depo ? '14 Gün Ücretsiz Deneyin' : 'Teklif Alın'}</span>
               </a>
               {service.mailCta && (
                 <a
@@ -269,6 +271,7 @@ export default function ServicePage({ service }) {
       </section>
 
       {/* CTA */}
+      {service.depo ? <DepoDemoForm /> : (
       <section
         className="section-padding"
         style={{ background: '#fbfbfd', borderTop: '1px solid rgba(0,0,0,0.06)' }}
@@ -305,6 +308,7 @@ export default function ServicePage({ service }) {
           </ScrollReveal>
         </div>
       </section>
+      )}
 
       {service.slug === 'pdks-personel-devam-kontrol-sistemi' && (
         <section style={{ background: '#ffffff', padding: '0 0 80px' }}>

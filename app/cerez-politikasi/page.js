@@ -17,13 +17,16 @@ export default function CerezPolitikasi() {
       <main style={{ paddingTop: '180px', paddingBottom: '120px', flex: 1 }}>
         <div className="container" style={{ maxWidth: '760px', lineHeight: 1.7 }}>
           <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 600 }}>Çerez Politikası</h1>
-          <p>Bu sayfa, zenthrabilisim.com adresinde hangi çerezlerin neden kullanıldığını açıklar.</p>
+          <p>Bu sayfa, zenthrabilisim.com ve app.zenthrabilisim.com.tr adreslerinde hangi çerezlerin neden kullanıldığını açıklar.</p>
 
           <h2 style={baslik}>Zorunlu kayıtlar</h2>
-          <p>Çerez tercihiniz ve dil seçiminiz tarayıcınızda saklanır. Bunlar sitenin çalışması için gereklidir ve onay gerektirmez. Reklamdan geldiyseniz kaynak bilgisi (gclid, UTM) oturum boyunca tutulur ve formu gönderirseniz talebinize eklenir.</p>
+          <p>Çerez tercihiniz ve dil seçiminiz tarayıcınızda saklanır. Bunlar sitenin çalışması için gereklidir ve onay gerektirmez. Reklamdan geldiyseniz kaynak bilgisi (gclid, UTM) oturum boyunca tutulur ve formu gönderirseniz talebinize eklenir; ücretsiz denemeye geçerseniz kayıt sayfasına aktarılır.</p>
 
           <h2 style={baslik}>Analiz çerezleri</h2>
-          <p>Google Analytics, sitenin nasıl kullanıldığını ölçmemize yardım eder. Çerezleri yalnızca onay verirseniz kullanılır.</p>
+          <p>Google Analytics, sitenin nasıl kullanıldığını ölçmemize yardım eder. Çerezleri yalnızca onay verirseniz kullanılır. Hangi sayfaların gezildiği, hangi butonlara basıldığı ve yaklaşık konum (il/ilçe düzeyinde) toplu olarak raporlanır.</p>
+
+          <h2 style={baslik}>Konum</h2>
+          <p>Form gönderirseniz IP adresinizden tahmin edilen il bilgisi talebinize eklenir. IP adresinizi kaydetmeyiz ve kesin konumunuzu almayız.</p>
 
           <h2 style={baslik}>Reklam çerezleri</h2>
           <p>Google Ads ve Meta Pixel, reklamlarımızın sonucunu ölçmek ve sitemizi ziyaret edenlere reklam göstermek için kullanılır. Çerezleri yalnızca onay verirseniz kullanılır. Bu hizmetler verileri yurt dışındaki sunucularda işleyebilir.</p>

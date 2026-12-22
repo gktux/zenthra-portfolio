@@ -390,7 +390,6 @@ export default function RehberPage({ yazi, ilgiliYazilar = [] }) {
         <DepoLiveCozumLinkleri
           oneCikan={REHBER_COZUM[yazi.slug]}
           baslik="Bu konuda Depo Live"
-          kaynak={`rehber_${yazi.slug}`}
         />
       )}
 

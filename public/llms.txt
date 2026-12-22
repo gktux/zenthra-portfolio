@@ -1,0 +1,18 @@
+# Zenthra Bilişim
+
+> Samsun merkezli yazılım şirketi. Ana ürünü Depo Live: bulut tabanlı, barkodlu depo programı ve depo yönetim sistemi (WMS). Mal kabul, raf yerleştirme, sayım, toplama ve sevkiyat tek sistemde yürür; telefon kamerası el terminali olarak kullanılır. 14 gün ücretsiz denenir, kredi kartı ve kurulum ücreti yoktur.
+
+## Depo Live
+
+- [Depo Programı](https://www.zenthrabilisim.com/projects/depo-live): ürün tanıtımı ve demo talebi
+- [Depo Programı Fiyatları](https://www.zenthrabilisim.com/fiyatlar/depo-programi-fiyatlari): güncel aylık paketler
+- [Depo Takip Programı](https://www.zenthrabilisim.com/depo-takip-programi): giriş-çıkış, raf bazlı takip, hareket geçmişi
+- [Stok Takip Programı](https://www.zenthrabilisim.com/stok-takip-programi): müsait/rezerve stok, kritik stok, parti ve SKT
+- [Depo Yönetim Sistemi (WMS)](https://www.zenthrabilisim.com/depo-yonetim-sistemi): raf adresleme, dalga toplama, FEFO/FIFO
+- [Barkodlu Stok Programı](https://www.zenthrabilisim.com/barkodlu-stok-programi): telefonla barkod okuma, etiket basma
+- [Depo Sayım Programı](https://www.zenthrabilisim.com/depo-sayim-programi): barkodlu sayım, kör sayım, fark raporu
+- [E-Ticaret Depo Programı](https://www.zenthrabilisim.com/e-ticaret-depo-programi): pazaryeri siparişleri, dalga toplama
+
+## Uygulama
+
+- [Ücretsiz hesap aç](https://app.zenthrabilisim.com.tr/register)

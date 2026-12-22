@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { applyConsent, captureAttribution, readConsent, shouldAskConsent, trackContactClick } from '@/lib/ads';
+import { APP_URL, applyConsent, captureAttribution, decorateAppLink, readConsent, shouldAskConsent, trackContactClick, trackEvent } from '@/lib/ads';
 
 // Cerez onayi + reklam olcumu. Secim yapilana kadar Consent Mode "denied" kalir
 // (varsayilan app/layout.js icinde, etiketlerden once ayarlanir).
@@ -30,6 +30,10 @@ export default function ConsentBanner() {
       if (href.startsWith('tel:')) trackContactClick('phone');
       else if (href.includes('wa.me/')) trackContactClick('whatsapp');
       else if (href.startsWith('mailto:')) trackContactClick('email');
+      else if (href.startsWith(APP_URL)) {
+        decorateAppLink(a);
+        trackEvent('deneme_click', { page_path: window.location.pathname });
+      }
     };
 
     window.addEventListener('cerez-tercihleri', ac);
@@ -44,6 +48,7 @@ export default function ConsentBanner() {
 
   const kaydet = tercih => {
     applyConsent(tercih);
+    window.dispatchEvent(new Event('cerez-secildi'));
     setGoster(false);
     setDetay(false);
   };

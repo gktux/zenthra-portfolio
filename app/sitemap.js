@@ -4,12 +4,13 @@ import { pdksSehirListesi } from '@/data/pdksSehirler';
 import { webTasarimBolgeListesi } from '@/data/webTasarimSehirler';
 import { sektorListesi } from '@/data/sektorData';
 import { fiyatListesi } from '@/data/fiyatData';
+import { cozumListesi } from '@/data/cozumData';
 
 const BASE = 'https://www.zenthrabilisim.com';
 
 export default function sitemap() {
   // Gercek icerik degisim tarihi; her derlemede new Date() vermek Google'in lastmod'a guvenini bitirir.
-  const now = new Date('2026-11-04');
+  const now = new Date('2026-12-23');
   const core = [
     { url: BASE, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${BASE}/projects/depo-live`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
@@ -64,5 +65,12 @@ export default function sitemap() {
     priority: 0.9,
   }));
 
-  return [...core, ...services, ...sektor, ...fiyat, ...rehber, ...pdks, ...webTasarim];
+  const cozum = cozumListesi.map((c) => ({
+    url: `${BASE}/${c.slug}`,
+    lastModified: new Date(c.guncelleme),
+    changeFrequency: 'monthly',
+    priority: 0.9,
+  }));
+
+  return [...core, ...cozum, ...services, ...sektor, ...fiyat, ...rehber, ...pdks, ...webTasarim];
 }

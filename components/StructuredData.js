@@ -103,8 +103,6 @@ export function SoftwareSchema({ name, description, url, image, features = [] })
     featureList: features,
     downloadUrl: APP_URL,
     installUrl: `${APP_URL}/register`,
-    softwareHelp: `${APP_URL}/depo-yonetim-sistemi`,
-    sameAs: [APP_URL, `${APP_URL}/depo-yonetim-sistemi`, `${APP_URL}/stok-takip-programi`, `${APP_URL}/depo-takip-programi`],
     publisher: { '@id': 'https://www.zenthrabilisim.com/#organization' },
     offers: {
       '@type': 'Offer',

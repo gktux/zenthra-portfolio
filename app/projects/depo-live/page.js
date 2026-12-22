@@ -10,9 +10,7 @@ import { zenthraDepoLiveData } from '@/data/zenthraDepoLiveData';
 import { rehberListesi } from '@/data/rehberData';
 import KvkkCheckboxes from '@/components/KvkkCheckboxes';
 import DepoLiveCozumLinkleri from '@/components/DepoLiveCozumLinkleri';
-import { addAttribution, trackDepoLiveDemoConversion } from '@/lib/ads';
-
-const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwcnVycJgdY5JIEB_vtCYa-JFifDpqZ7OwmyPpWSmDf-o6mY7JAu4s-0VeWQOAqZ-4j/exec";
+import { DENEME_URL, DEPO_WHATSAPP, sendLead, trackDepoLiveDemoConversion } from '@/lib/ads';
 
 export default function DepoLiveProjectPage() {
   const { lang } = useLanguage();
@@ -29,6 +27,7 @@ export default function DepoLiveProjectPage() {
   const [showDemoForm, setShowDemoForm] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [demoSubmitted, setDemoSubmitted] = useState(false);
+  const [demoError, setDemoError] = useState(false);
   const [demoFormData, setDemoFormData] = useState({
     fullName: '',
     businessType: isTr ? 'Depo / Lojistik' : 'Warehouse / Logistics',
@@ -56,67 +55,13 @@ export default function DepoLiveProjectPage() {
     
     setIsSubmitting(true);
 
-    // Security & Sanitization: Clean formula characters (=, +, -, @)
-    const sanitize = (text) => {
-      if (typeof text !== 'string') return '';
-      let cleaned = text.trim();
-      if (/^[=+\-@]/.test(cleaned)) {
-        cleaned = "'" + cleaned;
-      }
-      return cleaned;
-    };
+    setDemoError(false);
 
-    const safeData = {
-      fullName: sanitize(demoFormData.fullName),
-      businessType: sanitize(demoFormData.businessType),
-      phone: sanitize(demoFormData.phone),
-      email: sanitize(demoFormData.email),
-      product: 'Zenthra Bilişim Depo Live',
-      timestamp: new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' })
-    };
-
-    try {
-      const formData = new URLSearchParams();
-      formData.append('fullName', safeData.fullName);
-      formData.append('businessType', safeData.businessType);
-      formData.append('phone', safeData.phone);
-      formData.append('email', safeData.email);
-      formData.append('product', safeData.product);
-      formData.append('kvkkConsent', kvkkAccepted ? 'Evet (Kabul Edildi)' : 'Hayır');
-      formData.append('commercialConsent', commercialConsent ? 'Evet (İzin Verildi)' : 'Hayır');
-      formData.append('marketingConsent', marketingConsent ? 'Evet (İzin Verildi)' : 'Hayır');
-      formData.append('timestamp', safeData.timestamp);
-      addAttribution(formData);
-
-      await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded'
-        },
-        body: formData.toString()
-      });
-
-      // Google Ads Dönüşümü: Depo Live - Demo Talep Formu
-      trackDepoLiveDemoConversion();
-
-      setIsSubmitting(false);
-      setDemoSubmitted(true);
-      
-      setTimeout(() => {
-        setDemoSubmitted(false);
-        setShowDemoForm(false);
-        setDemoFormData({ fullName: '', businessType: isTr ? 'Depo / Lojistik' : 'Warehouse / Logistics', phone: '', email: '' });
-      }, 4000);
-    } catch (err) {
-      console.error('Form gönderim hatası:', err);
-      setIsSubmitting(false);
-      setDemoSubmitted(true);
-      setTimeout(() => {
-        setDemoSubmitted(false);
-        setShowDemoForm(false);
-        setDemoFormData({ fullName: '', businessType: isTr ? 'Depo / Lojistik' : 'Warehouse / Logistics', phone: '', email: '' });
-      }, 4000);
-    }
+    const ok = await sendLead({ form: 'depo', ...demoFormData, kvkk: kvkkAccepted, commercial: commercialConsent, marketing: marketingConsent });
+    if (ok) trackDepoLiveDemoConversion();
+    setDemoSubmitted(ok);
+    setDemoError(!ok);
+    setIsSubmitting(false);
   };
 
   // Smooth Scroll-Driven Auto-Expand (Cuberto style smooth trigger)
@@ -209,7 +154,7 @@ export default function DepoLiveProjectPage() {
                   alignItems: 'center'
                 }}>
                   <a
-                    href="https://app.zenthrabilisim.com.tr"
+                    href={DENEME_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
@@ -610,7 +555,7 @@ export default function DepoLiveProjectPage() {
         </div>
       </section>
 
-      <DepoLiveCozumLinkleri baslik="İhtiyacınıza göre Depo Live" kaynak="proje_sayfasi" />
+      <DepoLiveCozumLinkleri baslik="İhtiyacınıza göre Depo Live" />
 
       {/* Final CTA Box with Pure Minimalist Cuberto Style Expandable Form */}
       <section id="iletisim" style={{ padding: '60px 0 100px 0', background: '#ffffff' }}>
@@ -637,7 +582,7 @@ export default function DepoLiveProjectPage() {
               {/* Action Buttons */}
               <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center' }}>
                 <a
-                  href="https://app.zenthrabilisim.com.tr"
+                  href={DENEME_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
@@ -828,6 +773,13 @@ export default function DepoLiveProjectPage() {
                             setMarketingConsent={setMarketingConsent}
                             theme="dark"
                           />
+
+                          {demoError && (
+                            <p role="alert" style={{ gridColumn: '1 / -1', color: '#ffb4ab', textAlign: 'center' }}>
+                              Talebiniz gönderilemedi. Tekrar deneyin ya da{' '}
+                              <a href={DEPO_WHATSAPP} target="_blank" rel="noopener noreferrer" style={{ color: '#ffffff', textDecoration: 'underline' }}>WhatsApp’tan yazın</a>.
+                            </p>
+                          )}
 
                           {/* Submit Button */}
                           <div style={{ gridColumn: '1 / -1', marginTop: '20px', textAlign: 'center' }}>

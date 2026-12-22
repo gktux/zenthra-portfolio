@@ -1,10 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
 
-const APP = 'https://app.zenthrabilisim.com.tr';
-
-// Depo Live uygulama alanindaki cozum sayfalari. Anahtar kelime = baglanti metni.
+// Depo Live cozum sayfalari. Anahtar kelime = baglanti metni.
 export const DEPO_LIVE_COZUMLER = [
-  { yol: '/', baslik: 'Depo programı', metin: 'Mal kabulden sevkiyata barkodlu depo yönetimi.' },
+  { yol: '/projects/depo-live', baslik: 'Depo programı', metin: 'Mal kabulden sevkiyata barkodlu depo yönetimi.' },
   { yol: '/depo-takip-programi', baslik: 'Depo takip programı', metin: 'Hangi ürün hangi rafta, anlık takip.' },
   { yol: '/stok-takip-programi', baslik: 'Stok takip programı', metin: 'Fiziksel ve satılabilir stok ayrı ayrı.' },
   { yol: '/depo-yonetim-sistemi', baslik: 'Depo yönetim sistemi (WMS)', metin: 'Raf, lot, SKT ve toplama rotası.' },
@@ -23,7 +21,7 @@ export const REHBER_COZUM = {
   'excel-ile-stok-takibi': '/stok-takip-programi',
 };
 
-export default function DepoLiveCozumLinkleri({ oneCikan, baslik = 'Depo Live çözümleri', kaynak = 'cozum_linkleri' }) {
+export default function DepoLiveCozumLinkleri({ oneCikan, haric, baslik = 'Depo Live çözümleri' }) {
   const liste = oneCikan
     ? [...DEPO_LIVE_COZUMLER].sort((a, b) => (a.yol === oneCikan ? -1 : b.yol === oneCikan ? 1 : 0))
     : DEPO_LIVE_COZUMLER;
@@ -35,10 +33,10 @@ export default function DepoLiveCozumLinkleri({ oneCikan, baslik = 'Depo Live ç
           {baslik}
         </h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '16px' }}>
-          {liste.map((c) => (
+          {liste.filter((c) => c.yol !== haric).map((c) => (
             <a
               key={c.yol}
-              href={`${APP}${c.yol}?utm_source=zenthrabilisim&utm_medium=referral&utm_campaign=${kaynak}`}
+              href={c.yol}
               style={{
                 display: 'block',
                 padding: '20px',

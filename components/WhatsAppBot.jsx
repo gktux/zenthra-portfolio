@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { X, Send } from 'lucide-react'
-import { trackContactClick } from '@/lib/ads'
+import { shouldAskConsent, trackContactClick } from '@/lib/ads'
 
 const NUMARA = '905524906576'
 const GIRIS = 'Merhaba, zenthrabilisim.com web sitenizden geliyorum. '
@@ -32,12 +32,22 @@ export default function WhatsAppBot() {
   useEffect(() => {
     let goruldu = false
     try { goruldu = sessionStorage.getItem('wa-karsilama') === '1' } catch {}
-    if (goruldu) return
-    const t = setTimeout(() => {
-      setAcik(true)
-      try { sessionStorage.setItem('wa-karsilama', '1') } catch {}
-    }, 4000)
-    return () => clearTimeout(t)
+    // Demo formu olan sayfada pencere formun ustunu kapatir; dugme yine durur.
+    if (goruldu || document.getElementById('demo')) return
+    let t
+    const kur = () => {
+      t = setTimeout(() => {
+        setAcik(true)
+        try { sessionStorage.setItem('wa-karsilama', '1') } catch {}
+      }, 4000)
+    }
+    // Cerez sorusu ekrandayken acilirsa mobilde ikisi ust uste biner.
+    if (shouldAskConsent()) window.addEventListener('cerez-secildi', kur, { once: true })
+    else kur()
+    return () => {
+      clearTimeout(t)
+      window.removeEventListener('cerez-secildi', kur)
+    }
   }, [])
 
   useEffect(() => {
