@@ -9,6 +9,7 @@ import { CheckCircle2, ChevronDown, Check, Sparkles, ExternalLink, ArrowRight } 
 import { zenthraDepoLiveData } from '@/data/zenthraDepoLiveData';
 import { rehberListesi } from '@/data/rehberData';
 import KvkkCheckboxes from '@/components/KvkkCheckboxes';
+import DepoKurulumSecenekleri from '@/components/DepoKurulumSecenekleri';
 import DepoIlLinkleri from '@/components/DepoIlLinkleri';
 import DepoLiveCozumLinkleri from '@/components/DepoLiveCozumLinkleri';
 import { DEPO_BASLANGIC_FIYATI } from '@/lib/depoPlanlari';
@@ -205,8 +206,9 @@ export default function DepoLiveProjectPage() {
                 </div>
                 {isTr && (
                   <p style={{ margin: 0, fontSize: '1.05rem', color: '#1d1d1f', fontFamily: 'var(--font-body)' }}>
-                    <strong>Aylık {DEPO_BASLANGIC_FIYATI}</strong> + KDV’den başlar, kurulum ücreti yoktur.{' '}
-                    <a href="/fiyatlar/depo-programi-fiyatlari" style={{ textDecoration: 'underline' }}>Paketleri görün</a>
+                    <strong>Aylık {DEPO_BASLANGIC_FIYATI}</strong> + KDV’den başlar, bulutta kurulum ücreti yoktur.{' '}
+                    <a href="/fiyatlar/depo-programi-fiyatlari" style={{ textDecoration: 'underline' }}>Paketleri görün</a>.{' '}
+                    <a href="/on-premise-depo-programi" style={{ textDecoration: 'underline' }}>Kendi sunucunuza da kurulur</a>.
                   </p>
                 )}
               </div>
@@ -394,6 +396,8 @@ export default function DepoLiveProjectPage() {
 
         </div>
       </section>
+
+      {isTr && <DepoKurulumSecenekleri />}
 
       {/* Why Choose Zenthra Bilişim Depo Live */}
       <section style={{ padding: '120px 0', background: '#ffffff', borderTop: '1px solid rgba(0,0,0,0.06)' }}>

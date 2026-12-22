@@ -9,7 +9,7 @@ const alan = { width: '100%', padding: '14px 16px', borderRadius: '12px', border
 const etiket = { display: 'block', fontSize: '0.88rem', fontWeight: 600, marginBottom: '6px', color: '#1d1d1f' };
 
 export default function DepoDemoForm() {
-  const [form, setForm] = useState({ fullName: '', phone: '', email: '', website: '' });
+  const [form, setForm] = useState({ fullName: '', phone: '', email: '', businessType: '', website: '' });
   const [kvkk, setKvkk] = useState(false);
   const [commercial, setCommercial] = useState(false);
   const [marketing, setMarketing] = useState(false);
@@ -37,17 +37,17 @@ export default function DepoDemoForm() {
     <section id="demo" className="section-padding" style={{ background: '#fbfbfd', borderTop: '1px solid rgba(0,0,0,0.06)' }}>
       <div className="container" style={{ maxWidth: '760px' }}>
         <h2 style={{ fontSize: 'clamp(1.7rem, 3.4vw, 2.3rem)', marginBottom: '10px', fontFamily: 'var(--font-display)' }}>
-          Deponuz için canlı demo isteyin
+          Deponuz için demo veya teklif isteyin
         </h2>
         <p style={{ color: '#6e6e73', lineHeight: 1.7, marginBottom: '28px', fontFamily: 'var(--font-body)' }}>
-          Numaranızı bırakın, sizi arayıp Depo Live’ı kendi süreciniz üzerinden gösterelim. Ücretsizdir.
+          Numaranızı bırakın, sizi arayalım. Depo Live’ı kendi süreciniz üzerinden gösterir, isterseniz teklif hazırlarız. Ücretsizdir.
         </p>
 
         {durum === 'tamam' ? (
           <div role="status" style={{ padding: '32px', borderRadius: '16px', background: '#fff', border: '1px solid #e5e5ea' }}>
             <Check size={26} />
             <p style={{ marginTop: '10px', fontWeight: 600, fontSize: '1.1rem' }}>Talebiniz bize ulaştı.</p>
-            <p style={{ color: '#6e6e73', marginTop: '6px' }}>Demo için bıraktığınız numaradan sizi arayacağız.</p>
+            <p style={{ color: '#6e6e73', marginTop: '6px' }}>Bıraktığınız numaradan sizi arayacağız.</p>
           </div>
         ) : (
           <form onSubmit={gonder} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '18px' }}>
@@ -63,6 +63,14 @@ export default function DepoDemoForm() {
               <label htmlFor="demo-eposta" style={etiket}>E-posta (isteğe bağlı)</label>
               <input id="demo-eposta" style={alan} type="email" autoComplete="email" value={form.email} onChange={yaz('email')} />
             </div>
+            <div>
+              <label htmlFor="demo-kurulum" style={etiket}>Kurulum tercihi (isteğe bağlı)</label>
+              <select id="demo-kurulum" style={alan} value={form.businessType} onChange={yaz('businessType')}>
+                <option value="">Kararsızım</option>
+                <option value="Kurulum: Bulut (online)">Bulut (online)</option>
+                <option value="Kurulum: Kendi sunucusu (on-premise)">Kendi sunucumuz (on-premise)</option>
+              </select>
+            </div>
             <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} style={{ position: 'absolute', left: '-9999px' }} />
             <KvkkCheckboxes
               kvkkAccepted={kvkk} setKvkkAccepted={setKvkk}
@@ -77,7 +85,7 @@ export default function DepoDemoForm() {
               </p>
             )}
             <button type="submit" disabled={durum === 'gonderiliyor'} style={{ gridColumn: '1 / -1', padding: '16px', borderRadius: '100px', border: 0, background: '#0071e3', color: '#fff', fontSize: '1.05rem', fontWeight: 600, cursor: 'pointer', opacity: durum === 'gonderiliyor' ? 0.7 : 1 }}>
-              {durum === 'gonderiliyor' ? 'Gönderiliyor…' : 'Demo Talebini Gönder'}
+              {durum === 'gonderiliyor' ? 'Gönderiliyor…' : 'Talebimi Gönder'}
             </button>
           </form>
         )}

@@ -1,6 +1,6 @@
 # Zenthra Bilişim
 
-> Samsun merkezli yazılım şirketi. Ana ürünü Depo Live: bulut tabanlı, barkodlu depo programı ve depo yönetim sistemi (WMS). Mal kabul, raf yerleştirme, sayım, toplama ve sevkiyat tek sistemde yürür; telefon kamerası el terminali olarak kullanılır. 14 gün ücretsiz denenir, kredi kartı ve kurulum ücreti yoktur.
+> Samsun merkezli yazılım şirketi. Ana ürünü Depo Live: bulut tabanlı, barkodlu depo programı ve depo yönetim sistemi (WMS). Mal kabul, raf yerleştirme, sayım, toplama ve sevkiyat tek sistemde yürür; telefon kamerası el terminali olarak kullanılır. Bulutta 14 gün ücretsiz denenir, kredi kartı ve kurulum ücreti yoktur. İsteyen işletmelerde kendi sunucusuna (on-premise) kurulur; bu kurulum teklifle fiyatlandırılır.
 
 ## Depo Live
 
@@ -12,6 +12,7 @@
 - [Barkodlu Stok Programı](https://www.zenthrabilisim.com/barkodlu-stok-programi): telefonla barkod okuma, etiket basma
 - [Depo Sayım Programı](https://www.zenthrabilisim.com/depo-sayim-programi): barkodlu sayım, kör sayım, fark raporu
 - [E-Ticaret Depo Programı](https://www.zenthrabilisim.com/e-ticaret-depo-programi): pazaryeri siparişleri, dalga toplama
+- [On-Premise Depo Programı](https://www.zenthrabilisim.com/on-premise-depo-programi): kendi sunucusuna kurulum, bulutla karşılaştırma, teklif
 
 - [İllere göre depo programı](https://www.zenthrabilisim.com/depo-programi/istanbul): İstanbul, Ankara, İzmir, Bursa, Kocaeli, Samsun ve diğer 14 il için ayrı sayfalar
 

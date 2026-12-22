@@ -99,7 +99,7 @@ export const zenthraDepoLiveData = {
       },
       {
         soru: "Depo programı fiyatları nasıl belirleniyor, ücretsiz deneyebilir miyim?",
-        cevap: "Kullanıcı sayısı ve ihtiyaç duyulan modüllere göre aylık abonelik uygulanır; kurulum ücreti alınmaz. Karar vermeden önce 14 gün boyunca kendi verilerinizle ücretsiz deneyebilir, kredi kartı bilgisi girmeden hesap açabilirsiniz."
+        cevap: "Kullanıcı sayısı ve ihtiyaç duyulan modüllere göre aylık abonelik uygulanır; bulut sürümde kurulum ücreti alınmaz. Karar vermeden önce 14 gün boyunca kendi verilerinizle ücretsiz deneyebilir, kredi kartı bilgisi girmeden hesap açabilirsiniz."
       },
       {
         soru: "Zenthra Bilişim Depo Live hangi el terminalleri ve cihazlarla çalışır?",
@@ -120,6 +120,10 @@ export const zenthraDepoLiveData = {
       {
         soru: "Depo Live kurulum süreci ne kadar zaman alır?",
         cevap: "Bulut sürümde yazılım kurulumu yoktur; kayıt olduğunuz anda hesabınız ve kurulum sihirbazı açılır. Depo, raf ve ürün tanımları deponun büyüklüğüne göre birkaç saat ile birkaç gün sürer."
+      },
+      {
+        soru: "Depo Live kendi sunucumuza kurulabilir mi (on-premise)?",
+        cevap: "Evet. Depo Live bulutta kullanılabildiği gibi kendi sunucunuza da kurulur; bu durumda veriniz şirketinizde kalır. Kullanıcı sayısı, sunucu ve destek kapsamına göre teklif hazırlanır."
       }
     ],
     ctaMetinleri: {

@@ -2,6 +2,7 @@ import { Check } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import DepoDemoForm from '@/components/DepoDemoForm';
+import DepoKurulumSecenekleri from '@/components/DepoKurulumSecenekleri';
 import DepoIlLinkleri from '@/components/DepoIlLinkleri';
 import DepoLiveCozumLinkleri from '@/components/DepoLiveCozumLinkleri';
 import { BreadcrumbSchema, FaqSchema } from '@/components/StructuredData';
@@ -44,19 +45,19 @@ export default async function DepoSayfasi({ s }) {
           <p style={{ color: '#6e6e73', fontSize: '1.15rem', lineHeight: 1.7, maxWidth: '760px', fontFamily: 'var(--font-body)' }}>{s.ozet}</p>
 
           <div style={{ marginTop: '32px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-            <a href={DENEME_URL} style={{ ...buton, background: '#0071e3', color: '#fff' }}>14 Gün Ücretsiz Deneyin</a>
-            <a href="#demo" style={{ ...buton, background: '#1d1d1f', color: '#fff' }}>Canlı Demo İsteyin</a>
+            <a href={s.onPremise ? '#demo' : DENEME_URL} style={{ ...buton, background: '#0071e3', color: '#fff' }}>{s.onPremise ? 'Teklif İsteyin' : '14 Gün Ücretsiz Deneyin'}</a>
+            <a href={s.onPremise ? DENEME_URL : '#demo'} style={{ ...buton, background: '#1d1d1f', color: '#fff' }}>{s.onPremise ? 'Bulutta Ücretsiz Deneyin' : 'Canlı Demo İsteyin'}</a>
             <a href={DEPO_WHATSAPP} target="_blank" rel="noopener noreferrer" style={{ ...buton, border: '1px solid rgba(0,0,0,0.15)', color: '#000' }}>WhatsApp’tan Yazın</a>
             <a href="tel:+905319466384" style={{ ...buton, border: '1px solid rgba(0,0,0,0.15)', color: '#000' }}>0531 946 63 84</a>
           </div>
           {enUcuz && (
             <p style={{ margin: '24px 0 0', fontSize: '1.05rem', color: '#1d1d1f', fontFamily: 'var(--font-body)' }}>
-              <strong>{enUcuz.fiyat.replace(' / ay', '')}</strong> + KDV aylık ücretle başlar.{' '}
+              {s.onPremise && 'Kendi sunucunuza kurulum teklifle fiyatlandırılır. Bulut sürüm '}<strong>{enUcuz.fiyat.replace(' / ay', '')}</strong> + KDV aylık ücretle başlar.{' '}
               <a href="/fiyatlar/depo-programi-fiyatlari" style={{ textDecoration: 'underline' }}>Tüm paketler</a>
             </p>
           )}
           <ul style={{ display: 'flex', gap: '8px 24px', flexWrap: 'wrap', listStyle: 'none', padding: 0, margin: '22px 0 0', color: '#6e6e73', fontSize: '0.95rem' }}>
-            {['Kredi kartı istenmez', 'Kurulum ücreti yok', 'Telefon el terminali olur'].map((m) => (
+            {(s.onPremise ? ['Veri kendi sunucunuzda', 'Teklif ücretsiz', 'Telefon el terminali olur'] : ['Kredi kartı istenmez', 'Bulutta kurulum ücreti yok', 'Telefon el terminali olur', 'Bulutta ya da kendi sunucunuzda']).map((m) => (
               <li key={m} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}><Check size={16} color="#1d1d1f" /> {m}</li>
             ))}
           </ul>
@@ -99,6 +100,7 @@ export default async function DepoSayfasi({ s }) {
         </p>
       </article>
 
+      {!s.onPremise && <DepoKurulumSecenekleri />}
       <DepoDemoForm />
       <DepoLiveCozumLinkleri haric={s.yol} baslik="Diğer depo çözümleri" />
       <DepoIlLinkleri haric={s.yol} />

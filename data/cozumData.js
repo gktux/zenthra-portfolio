@@ -270,7 +270,7 @@ export const cozumListesi = [
       {
         baslik: 'Bulut WMS mi, kurulu WMS mi?',
         paragraflar: [
-          'Kurumsal ölçekli kurulu WMS projeleri sunucu, lisans ve aylar süren uyarlama ister. Depo Live bulutta çalışır: sunucu, güncelleme ve gecelik şifreli yedek bizdedir. Kayıt olduğunuz anda kullanıma hazırdır; personel ayrı cihaz yerine telefonuyla çalışır.',
+          'Depo Live iki şekilde kullanılır. Bulut sürümde sunucu, güncelleme ve gecelik şifreli yedek bizdedir; kayıt olduğunuz anda kullanıma hazırdır. Verisini şirket içinde tutmak isteyen işletmelerde ise aynı program kendi sunucunuza kurulur (on-premise) ve ihtiyaca göre tekliflendirilir. İkisinde de personel ayrı cihaz yerine telefonuyla çalışır.',
         ],
       },
       {
@@ -620,6 +620,95 @@ export const cozumListesi = [
     rehber: {
       baslik: 'Excel ile stok takibinden programa geçiş',
       url: '/rehber/excel-ile-stok-takibi',
+    },
+    guncelleme: '2026-12-23',
+  },
+  {
+    slug: 'on-premise-depo-programi',
+    ad: 'On-Premise Depo Programı',
+    onPremise: true,
+    title: 'On-Premise Depo Programı — Kendi Sunucunuza Kurulum',
+    description:
+      'On-premise depo programı: Depo Live kendi sunucunuza kurulur, veriniz şirket içinde kalır. Bulut sürümü de var. İhtiyacınızı yazın, teklif hazırlayalım.',
+    h1: 'On-premise depo programı: Depo Live kendi sunucunuzda.',
+    ozet:
+      'Verisini şirket dışına çıkarmak istemeyen işletmeler için Depo Live kendi sunucunuza kurulur. Bulut sürümüyle aynı depo yönetim sistemidir: mal kabul, raf yerleştirme, sayım, toplama ve sevkiyat. Fark, programın ve veritabanının nerede çalıştığıdır.',
+    gorsel: { src: '/depo-live-shots/4.jpg', alt: 'Kendi sunucusunda çalışan depo programı: 2D raf haritası ekranı' },
+    bolumler: [
+      {
+        baslik: 'On-premise ne demek?',
+        paragraflar: [
+          'On-premise (yerinde kurulum), yazılımın sağlayıcının bulutunda değil, işletmenin kendi sunucusunda çalışmasıdır. Sunucu şirket binasında ya da kiraladığınız bir veri merkezinde olabilir. Programa kimin hangi ağdan erişeceğine siz karar verirsiniz.',
+        ],
+      },
+      {
+        baslik: 'Bulut mu, kendi sunucunuz mu?',
+        paragraflar: [
+          'İki seçenekte de aynı programı kullanırsınız. Seçimi veri politikanız, bilgi işlem ekibiniz ve bütçe biçiminiz belirler.',
+        ],
+        maddeler: [
+          'Başlangıç: bulutta aynı gün başlarsınız, kendi sunucunuzda önce kurulum planlanır',
+          'Veri: bulutta bizim sunucumuzda, on-premise kurulumda sizin sunucunuzda durur',
+          'Yedek: bulutta gecelik yedek bizdedir, on-premise kurulumda yedek düzeni sizin sunucunuza göre kurulur',
+          'Ücret: bulutta aylık abonelik, on-premise kurulumda ihtiyaca göre teklif',
+        ],
+      },
+      {
+        baslik: 'Kimler kendi sunucusunu tercih eder?',
+        maddeler: [
+          'Şirket politikası gereği stok ve müşteri verisini dışarıda tutamayanlar',
+          'Kendi bilgi işlem ekibi ve sunucusu olan üretici ve dağıtıcılar',
+          'Programa yalnız şirket ağından erişilmesini isteyenler',
+          'Aylık abonelik yerine proje bazlı satın alma yapan kurumlar',
+        ],
+        paragraflar: [
+          'Bu maddelerden hiçbiri sizi anlatmıyorsa bulut sürüm daha hızlı ve daha ekonomik başlangıçtır.',
+        ],
+      },
+      {
+        baslik: 'Kurulum nasıl ilerler?',
+        paragraflar: ['Önce ihtiyacı konuşur, sonra teklif veririz. Teklif onaylanmadan ücret doğmaz.'],
+        maddeler: [
+          'Görüşme: depo, kullanıcı ve ürün sayısı ile mevcut sunucu bilgisi alınır',
+          'Teklif: kurulum, destek ve güncelleme kapsamı yazılı olarak iletilir',
+          'Kurulum: program ve veritabanı sunucunuza kurulur, erişim ve yedek ayarlanır',
+          'Aktarım: ürün ve stok listeleri Excel’den içe alınır, kullanıcılar tanımlanır',
+        ],
+      },
+      {
+        baslik: 'İnternet gerekir mi?',
+        paragraflar: [
+          'Program şirket ağınızdaki sunucudan çalışır. e-İrsaliye, pazaryeri ve kargo gibi dış servislere bağlanan özellikler içinse sunucunun internete çıkabilmesi gerekir. Hangi özelliklere ihtiyacınız olduğunu görüşmede netleştiririz.',
+        ],
+      },
+      {
+        baslik: 'Önce bulutta deneyin, sonra karar verin',
+        paragraflar: [
+          'Kurulum kararı vermeden önce programı bulutta 14 gün ücretsiz kullanabilirsiniz. Kendi ürünlerinizle deneyin, ekibiniz ekranları görsün; ardından bulutta devam etmeyi ya da kendi sunucunuza kurulumu seçin.',
+        ],
+      },
+    ],
+    sss: [
+      {
+        q: 'On-premise kurulumun fiyatı ne kadar?',
+        a: 'Sabit bir liste fiyatı yoktur. Kullanıcı ve depo sayısı, sunucu durumu, destek kapsamı ve istenen entegrasyonlara göre teklif hazırlanır. Teklif ücretsizdir.',
+      },
+      {
+        q: 'Bulut sürümle özellik farkı var mı?',
+        a: 'Hayır, aynı programdır. Yalnız dış servislere bağlanan özellikler (e-İrsaliye, pazaryeri, kargo) için sunucunuzun internete çıkması gerekir.',
+      },
+      {
+        q: 'Sunucum yok, yine de kurulum yapılabilir mi?',
+        a: 'Evet. İhtiyacınıza uygun sunucu özelliklerini birlikte belirleriz; sunucuyu siz satın alabilir ya da kiralayabilirsiniz. Sunucuyla uğraşmak istemiyorsanız bulut sürüm bu işi tamamen üzerinizden alır.',
+      },
+      {
+        q: 'Verilere kim erişir?',
+        a: 'Veritabanı sizin sunucunuzda durur ve erişimi siz yönetirsiniz. Destek için bağlanmamız gerektiğinde bu, sizin izninizle ve sizin belirlediğiniz yöntemle yapılır.',
+      },
+    ],
+    rehber: {
+      baslik: 'WMS nedir? Depo yönetim sistemi rehberi',
+      url: '/rehber/wms-nedir',
     },
     guncelleme: '2026-12-23',
   },

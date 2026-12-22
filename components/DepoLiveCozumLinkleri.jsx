@@ -9,6 +9,7 @@ export const DEPO_LIVE_COZUMLER = [
   { yol: '/barkodlu-stok-programi', baslik: 'Barkodlu stok programı', metin: 'Telefon kamerası el terminali olur.' },
   { yol: '/depo-sayim-programi', baslik: 'Depo sayım programı', metin: 'Depoyu kapatmadan raf raf sayım.' },
   { yol: '/e-ticaret-depo-programi', baslik: 'E-ticaret depo programı', metin: 'Pazaryeri siparişi, toplama ve kargo.' },
+  { yol: '/on-premise-depo-programi', baslik: 'On-premise depo programı', metin: 'Kendi sunucunuza kurulum, veri sizde.' },
 ];
 
 // Rehber yazisi -> en yakin cozum sayfasi (one cikan kart).
