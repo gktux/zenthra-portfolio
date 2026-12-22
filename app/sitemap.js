@@ -5,6 +5,7 @@ import { webTasarimBolgeListesi } from '@/data/webTasarimSehirler';
 import { sektorListesi } from '@/data/sektorData';
 import { fiyatListesi } from '@/data/fiyatData';
 import { cozumListesi } from '@/data/cozumData';
+import { depoIlListesi } from '@/data/depoIller';
 
 const BASE = 'https://www.zenthrabilisim.com';
 
@@ -72,5 +73,12 @@ export default function sitemap() {
     priority: 0.9,
   }));
 
-  return [...core, ...cozum, ...services, ...sektor, ...fiyat, ...rehber, ...pdks, ...webTasarim];
+  const depoIl = depoIlListesi.map((i) => ({
+    url: `${BASE}/depo-programi/${i.slug}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
+
+  return [...core, ...cozum, ...depoIl, ...services, ...sektor, ...fiyat, ...rehber, ...pdks, ...webTasarim];
 }

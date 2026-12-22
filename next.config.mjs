@@ -4,6 +4,7 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/contact', destination: '/contacts', permanent: true },
+      { source: '/depo-programi', destination: '/projects/depo-live', permanent: true },
       { source: '/services', destination: '/hizmetler', permanent: true },
     ];
   },

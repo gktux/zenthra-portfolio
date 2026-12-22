@@ -14,6 +14,10 @@ const SERVICE_LINKS = {
 };
 
 const EXTRA_LINKS = [
+  { href: '/depo-yonetim-sistemi', label: 'Depo yönetim sistemi' },
+  { href: '/depo-takip-programi', label: 'Depo takip programı' },
+  { href: '/stok-takip-programi', label: 'Stok takip programı' },
+  { href: '/depo-programi/samsun', label: 'Samsun depo programı' },
   { href: '/sektorler', label: 'Sektörel çözümler' },
   { href: '/fiyatlar/depo-programi-fiyatlari', label: 'Depo programı fiyatları' },
   { href: '/fiyatlar/pdks-fiyatlari', label: 'PDKS fiyatları' },

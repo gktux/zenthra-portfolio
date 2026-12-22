@@ -268,3 +268,18 @@ export function DepoFiyatSchema({ satirlar }) {
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
 }
+
+/** Il sayfasi: hizmetin verildigi ili belirtir. */
+export function ServiceAreaSchema({ ad, aciklama, yol, il }) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: ad,
+    description: aciklama,
+    serviceType: 'Depo yönetim yazılımı',
+    url: `https://www.zenthrabilisim.com${yol}`,
+    provider: { '@id': 'https://www.zenthrabilisim.com/#organization' },
+    areaServed: { '@type': 'AdministrativeArea', name: il, containedInPlace: { '@type': 'Country', name: 'Türkiye' } },
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
+}

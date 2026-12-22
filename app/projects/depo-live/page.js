@@ -9,6 +9,7 @@ import { CheckCircle2, ChevronDown, Check, Sparkles, ExternalLink, ArrowRight } 
 import { zenthraDepoLiveData } from '@/data/zenthraDepoLiveData';
 import { rehberListesi } from '@/data/rehberData';
 import KvkkCheckboxes from '@/components/KvkkCheckboxes';
+import DepoIlLinkleri from '@/components/DepoIlLinkleri';
 import DepoLiveCozumLinkleri from '@/components/DepoLiveCozumLinkleri';
 import { DENEME_URL, DEPO_WHATSAPP, sendLead, trackDepoLiveDemoConversion } from '@/lib/ads';
 
@@ -556,6 +557,7 @@ export default function DepoLiveProjectPage() {
       </section>
 
       <DepoLiveCozumLinkleri baslik="İhtiyacınıza göre Depo Live" />
+      <DepoIlLinkleri />
 
       {/* Final CTA Box with Pure Minimalist Cuberto Style Expandable Form */}
       <section id="iletisim" style={{ padding: '60px 0 100px 0', background: '#ffffff' }}>
