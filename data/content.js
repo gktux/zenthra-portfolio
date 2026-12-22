@@ -134,7 +134,7 @@ export const dictionary = {
       sentSuccess: "Mesajınız başarıyla iletildi! En kısa sürede dönüş yapacağız.",
       infoTitle: "Zenthra Bilişim",
       address: "Samsun Atakum Atakent, Atakent Bulvarı",
-      phone: "+90 531 580 07 53",
+      phone: "+90 531 946 63 84",
       email: "info@zenthrabilisim.com"
     },
     footer: {
@@ -277,7 +277,7 @@ export const dictionary = {
       sentSuccess: "Your message has been sent successfully! We will get back to you shortly.",
       infoTitle: "Zenthra Bilişim",
       address: "Samsun Atakum Atakent, Atakent Bulvari / Turkey",
-      phone: "+90 531 580 07 53",
+      phone: "+90 531 946 63 84",
       email: "info@zenthrabilisim.com"
     },
     footer: {

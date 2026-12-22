@@ -92,7 +92,7 @@ export default function ServicePage({ service }) {
                 </a>
               )}
               <a
-                href="tel:+905315800753"
+                href="tel:+905319466384"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -106,7 +106,7 @@ export default function ServicePage({ service }) {
                   fontFamily: 'var(--font-body)',
                 }}
               >
-                0531 580 07 53
+                0531 946 63 84
               </a>
             </div>
           </ScrollReveal>

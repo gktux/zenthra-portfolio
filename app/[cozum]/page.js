@@ -74,7 +74,7 @@ export default function CozumSayfasi({ params }) {
             <a href={DENEME_URL} style={{ ...buton, background: '#0071e3', color: '#fff' }}>14 Gün Ücretsiz Deneyin</a>
             <a href="#demo" style={{ ...buton, background: '#1d1d1f', color: '#fff' }}>Canlı Demo İsteyin</a>
             <a href={DEPO_WHATSAPP} target="_blank" rel="noopener noreferrer" style={{ ...buton, border: '1px solid rgba(0,0,0,0.15)', color: '#000' }}>WhatsApp’tan Yazın</a>
-            <a href="tel:+905315800753" style={{ ...buton, border: '1px solid rgba(0,0,0,0.15)', color: '#000' }}>0531 580 07 53</a>
+            <a href="tel:+905319466384" style={{ ...buton, border: '1px solid rgba(0,0,0,0.15)', color: '#000' }}>0531 946 63 84</a>
           </div>
           <ul style={{ display: 'flex', gap: '8px 24px', flexWrap: 'wrap', listStyle: 'none', padding: 0, margin: '22px 0 0', color: '#6e6e73', fontSize: '0.95rem' }}>
             {['Kredi kartı istenmez', 'Kurulum ücreti yok', 'Telefon el terminali olur'].map((m) => (

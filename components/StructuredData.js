@@ -8,7 +8,7 @@ const ORG = {
   // marka kutusu kayboluyordu. icon.png ayni maskeli isareti 512x512 verir.
   logo: 'https://www.zenthrabilisim.com/icon.png',
   email: 'info@zenthrabilisim.com',
-  telephone: '+90-531-580-07-53',
+  telephone: '+90-531-946-63-84',
   areaServed: { '@type': 'Country', name: 'Türkiye' },
   address: { '@type': 'PostalAddress', addressCountry: 'TR', addressRegion: 'Samsun' },
   sameAs: [
@@ -38,7 +38,7 @@ export function OrganizationSchema() {
         url: 'https://www.zenthrabilisim.com',
         image: 'https://www.zenthrabilisim.com/icon.png',
         email: 'info@zenthrabilisim.com',
-        telephone: '+90-531-580-07-53',
+        telephone: '+90-531-946-63-84',
         priceRange: '₺₺',
         address: { '@type': 'PostalAddress', addressCountry: 'TR', addressRegion: 'Samsun', addressLocality: 'Samsun' },
         areaServed: [

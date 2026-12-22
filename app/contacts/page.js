@@ -221,7 +221,7 @@ export default function ContactsPage() {
                   <div style={{ marginTop: '12px' }}>
                     {hata && (
                       <p role="alert" style={{ color: '#b42318', marginBottom: '16px' }}>
-                        Mesajınız gönderilemedi. Tekrar deneyin ya da 0531 580 07 53 numarasını arayın.
+                        Mesajınız gönderilemedi. Tekrar deneyin ya da 0531 946 63 84 numarasını arayın.
                       </p>
                     )}
                     <button type="submit" disabled={gonderiliyor} className="cb-btn_cta" style={{ padding: '18px 48px', fontSize: '1.05rem' }}>
