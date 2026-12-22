@@ -22,10 +22,10 @@ export const fiyatSayfalari = {
       baslik: 'Depo Live paketleri (aylık, KDV hariç)',
       not: 'Yıllık ödemede yaklaşık 2 ay ücretsiz. Tüm paketler ücretsiz denemeyle başlar, kart bilgisi istenmez.',
       satirlar: [
-        { paket: 'Başlangıç', kimin: 'Tek depoda çalışan küçük işletmeler', kapsam: '3 kullanıcı, 4 depo, 2.000 ürün kartı, el terminali (mobil) erişimi', fiyat: '1.490 TL / ay' },
-        { paket: 'Büyüme', kimin: 'E-ticaret ve çok depolu ekipler', kapsam: '7 kullanıcı, 8 depo, 15.000 ürün kartı', fiyat: '2.900 TL / ay' },
-        { paket: 'Profesyonel', kimin: 'Yüksek hacimli sevkiyat', kapsam: '20 kullanıcı, sınırsız depo, 100.000 ürün kartı', fiyat: '7.990 TL / ay' },
-        { paket: 'Kurumsal', kimin: 'Çok tesisli kurumlar', kapsam: 'Sınırsız kullanıcı, depo ve ürün, özel entegrasyon, atanmış temsilci', fiyat: '16.990 TL / ay' },
+        { paket: 'Başlangıç', kimin: 'Tek depoda çalışan küçük işletmeler', kapsam: '3 kullanıcı, 4 depo, 2.000 ürün kartı, el terminali (mobil) erişimi', fiyat: '990 TL / ay' },
+        { paket: 'Büyüme', kimin: 'E-ticaret ve çok depolu ekipler', kapsam: '7 kullanıcı, 8 depo, 15.000 ürün kartı', fiyat: '1.990 TL / ay' },
+        { paket: 'Profesyonel', kimin: 'Yüksek hacimli sevkiyat', kapsam: '20 kullanıcı, sınırsız depo, 100.000 ürün kartı', fiyat: '4.990 TL / ay' },
+        { paket: 'Kurumsal', kimin: 'Çok tesisli kurumlar', kapsam: 'Sınırsız kullanıcı, depo ve ürün, özel entegrasyon, atanmış temsilci', fiyat: '9.990 TL / ay' },
       ],
     },
     features: [
@@ -40,6 +40,13 @@ export const fiyatSayfalari = {
         p: [
           'Depo Live’da başlangıç maliyeti {0} abonelik ücretidir (KDV hariç). Sunucu, lisans ve standart kurulum için ayrıca ödeme yapılmaz; barkod okutmak için mevcut Android telefonlar kullanılabilir.',
           'Barkod yazıcı, etiket, endüstriyel el terminali veya yerinde kurulum isteyen işletmelerde bu kalemler ayrıca eklenir. Bunların hiçbiri programı kullanmaya başlamak için zorunlu değildir.',
+        ],
+      },
+      {
+        h2: 'Piyasadaki depo programı fiyatlarıyla karşılaştırma',
+        p: [
+          'Aralık 2026’da fiyatını sitesinde açıkça yayımlayan depo yönetim sistemi (WMS) sağlayıcılarında giriş paketleri aylık 4.500 TL ile 7.500 TL arasında başlıyor. Bir kısmı yalnız yıllık peşin satılıyor, bir kısmı ayrıca 25.000 TL ve üzeri kurulum bedeli istiyor. Depo Live {0} ile başlar, kurulum bedeli yoktur ve aylık ödenir.',
+          'Aylık 475-650 TL bandında programlar da bulunur; bunlar genellikle tek kullanıcılı ön muhasebe paketleridir. Raf adresleme, yönlendirmeli toplama ve barkodla sayım gibi depo işlevleri gerekiyorsa karşılaştırmayı aynı özellikler ve aynı kullanıcı sayısı üzerinden yapın. Depo Live Başlangıç paketinde 3 kullanıcı dahildir.',
         ],
       },
       {

@@ -6,6 +6,7 @@ import DepoIlLinkleri from '@/components/DepoIlLinkleri';
 import DepoLiveCozumLinkleri from '@/components/DepoLiveCozumLinkleri';
 import { BreadcrumbSchema, FaqSchema } from '@/components/StructuredData';
 import { DEPO_WHATSAPP, DENEME_URL } from '@/lib/ads';
+import { depoPlanlariGetir } from '@/lib/depoPlanlari';
 
 const BASE = 'https://www.zenthrabilisim.com';
 
@@ -13,7 +14,9 @@ const metin = { color: '#3a3a3c', fontSize: '1.05rem', lineHeight: 1.8, marginBo
 const buton = { display: 'inline-flex', alignItems: 'center', padding: '16px 30px', borderRadius: '100px', textDecoration: 'none', fontWeight: 600, fontFamily: 'var(--font-body)' };
 
 /** Cozum ve il sayfalarinin ortak govdesi. `s.yol` sayfanin kendi adresidir. */
-export default function DepoSayfasi({ s }) {
+export default async function DepoSayfasi({ s }) {
+  const planlar = await depoPlanlariGetir();
+  const enUcuz = planlar && planlar.reduce((a, b) => (b.tutar < a.tutar ? b : a));
   return (
     <main style={{ minHeight: '100vh', background: '#fff', color: '#1d1d1f' }}>
       <FaqSchema items={s.sss} />
@@ -46,6 +49,12 @@ export default function DepoSayfasi({ s }) {
             <a href={DEPO_WHATSAPP} target="_blank" rel="noopener noreferrer" style={{ ...buton, border: '1px solid rgba(0,0,0,0.15)', color: '#000' }}>WhatsApp’tan Yazın</a>
             <a href="tel:+905319466384" style={{ ...buton, border: '1px solid rgba(0,0,0,0.15)', color: '#000' }}>0531 946 63 84</a>
           </div>
+          {enUcuz && (
+            <p style={{ margin: '24px 0 0', fontSize: '1.05rem', color: '#1d1d1f', fontFamily: 'var(--font-body)' }}>
+              <strong>{enUcuz.fiyat.replace(' / ay', '')}</strong> + KDV aylık ücretle başlar.{' '}
+              <a href="/fiyatlar/depo-programi-fiyatlari" style={{ textDecoration: 'underline' }}>Tüm paketler</a>
+            </p>
+          )}
           <ul style={{ display: 'flex', gap: '8px 24px', flexWrap: 'wrap', listStyle: 'none', padding: 0, margin: '22px 0 0', color: '#6e6e73', fontSize: '0.95rem' }}>
             {['Kredi kartı istenmez', 'Kurulum ücreti yok', 'Telefon el terminali olur'].map((m) => (
               <li key={m} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}><Check size={16} color="#1d1d1f" /> {m}</li>

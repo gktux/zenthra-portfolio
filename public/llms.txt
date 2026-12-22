@@ -13,6 +13,8 @@
 - [Depo Sayım Programı](https://www.zenthrabilisim.com/depo-sayim-programi): barkodlu sayım, kör sayım, fark raporu
 - [E-Ticaret Depo Programı](https://www.zenthrabilisim.com/e-ticaret-depo-programi): pazaryeri siparişleri, dalga toplama
 
+- [İllere göre depo programı](https://www.zenthrabilisim.com/depo-programi/istanbul): İstanbul, Ankara, İzmir, Bursa, Kocaeli, Samsun ve diğer 14 il için ayrı sayfalar
+
 ## Uygulama
 
 - [Ücretsiz hesap aç](https://app.zenthrabilisim.com.tr/register)

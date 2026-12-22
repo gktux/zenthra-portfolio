@@ -5,7 +5,7 @@ import { depoPlanlariGetir } from '@/lib/depoPlanlari';
 import { fiyatSayfalari, fiyatServis } from '@/data/fiyatData';
 
 export const dynamicParams = false;
-export const revalidate = 3600;
+export const revalidate = 600;
 
 // Metindeki {0}..{3} yer tutucularini panelden gelen guncel fiyatlarla doldurur.
 function fiyatDoldur(deger, fiyatlar) {
